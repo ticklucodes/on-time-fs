@@ -1,0 +1,74 @@
+:root{
+  --blue:#0b6ed8;
+  --dark:#111827;
+  --muted:#6b7280;
+}
+*{box-sizing:border-box}
+body{font-family:Inter, system-ui, Arial, sans-serif;margin:0;color:var(--dark);background:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid #eee}
+.logo{color:var(--blue);font-weight:700}
+.container{max-width:1100px;margin:0 auto;padding:40px}
+.hero{background:#f5f7fa;padding:80px 0;background-image:none}
+.hero .title{font-size:44px;margin:0 0 10px}
+.hero .subtitle{color:var(--muted);margin-bottom:20px}
+.cta-group{display:flex;gap:12px}
+.btn{padding:12px 22px;border-radius:28px;border:2px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer}
+.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;padding:24px;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,0.04);border:1px solid #f0f0f0}
+.section-title{text-align:center;font-size:36px;margin-bottom:18px}
+.reviews .card p{font-style:italic}
+.about-row{display:flex;gap:24px;align-items:center}
+.about-row img{width:48%;border-radius:8px}
+.footer{background:#f8fafc;padding:40px;border-top:1px solid #eee}
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .about-row{flex-direction:column}
+  .about-row img{width:100%}
+  .hero .title{font-size:32px}
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.bar {
+  width: 25px;
+  height: 3px;
+  background-color: #374151;
+  margin: 3px 0;
+  transition: 0.3s;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-open {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  z-index: 1000;
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+  .nav {
+    display: none;
+  }
+  .nav.nav-open {
+    display: flex;
+  }
+}
