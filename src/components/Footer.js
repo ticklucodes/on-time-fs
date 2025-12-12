@@ -15,7 +15,7 @@ export default function Footer(){
               <img src="https://cdn.simpleicons.org/x" alt="X (Twitter)" style={{width:'24px', height:'24px'}} />
             </a>
             <a href="https://linkedin.com/company/ontimefs" target="_blank" rel="noopener noreferrer">
-              <img src="https://cdn.simpleicons.org/linkedin" alt="LinkedIn" style={{width:'24px', height:'24px'}} />
+              <img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/linkedin.svg"  alt="LinkedIn" style={{width:'24px', height:'24px'}} />
             </a>
             <a href="https://instagram.com/ontimefs" target="_blank" rel="noopener noreferrer">
               <img src="https://cdn.simpleicons.org/instagram" alt="Instagram" style={{width:'24px', height:'24px'}} />

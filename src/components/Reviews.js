@@ -1,11 +1,31 @@
 import React, { useState } from 'react';
 
+
+
+
+
 const initialReviews = [
-  { name: "Anonymous", text: "Their guidance and communication made the experience smooth and positive.", rating: 5 },
-  { name: "Anonymous", text: "Amazing support in hiring and placement.", rating: 5 },
-  { name: "Anonymous", text: "They help candidates with skills and talent secure great opportunities.", rating: 5 },
-  { name: "Anonymous", text: "Very mesmerizing experience to work with OTFS.", rating: 5 }
+  { name: "Mohan Medappa Avaremadanda", 
+    text: "On Time FS is really an amazing platform/ Organization Where they Ensure the candidates with skills and talent end up in Good work environment with amazing support in Hiring and placement I sincerely thank Geetha for helping me out in Hiring and Joining process",  
+    rating: 5 },
+
+
+  { name: "Praphul UK", 
+
+    text: "On Time FS truly stands out as an exceptional organization that helps candidates with the right skills and talent to secure great opportunities, offering remarkable support throughout the hiring and placement process."
+    
+    , rating: 5 },
+
+
+  { name: "Yathish Kumar CS", text: "It was a very good experience and everything went smooth … I am very happy with the coordination and support… thank youIt was a very good experience and everything went smooth … I am very happy with the coordination and support… thank you", rating: 5 },
+
+  { name: "Vivekappu Appu", text: "Good, thanks for the opportunities..", rating: 5 }
+
+
+
 ];
+
+
 
 export default function Reviews(){
   const [reviews, setReviews] = useState(initialReviews);
@@ -25,12 +45,14 @@ export default function Reviews(){
     <section id='reviews' className='container reviews' style={{paddingTop:40}}>
       <h2 className='section-title'>What People Say</h2>
       <div style={{textAlign:'center', marginBottom:20}}>
-        <div style={{display:'inline-flex', alignItems:'center', backgroundColor:'#f8f9fa', padding:'10px 20px', borderRadius:25, boxShadow:'0 2px 10px rgba(0,0,0,0.1)'}}>
-          <span style={{fontSize:'1.5rem', color:'#ffc107', marginRight:5}}>⭐</span>
-          <span style={{fontSize:'1.2rem', fontWeight:'bold', color:'#333'}}>{averageRating}</span>
-          <span style={{fontSize:'1rem', color:'#6b7280', marginLeft:5}}>from {reviews.length} reviews</span>
-        </div>
-      </div>
+        <a href="https://www.google.com/maps/place/On+Time+FS/@13.0214804,77.7129837,17z/data=!4m18!1m9!3m8!1s0x3bae11eba74700f3:0xb4562b4cd01b3f58!2sOn+Time+FS!8m2!3d13.0214804!4d77.7129837!9m1!1b1!16s%2Fg%2F11why5b6vt!3m7!1s0x3bae11eba74700f3:0xb4562b4cd01b3f58!8m2!3d13.0214804!4d77.7129837!9m1!1b1!16s%2Fg%2F11why5b6vt!5m1!1e1?entry=ttu&g_ep=EgoyMDI1MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" style={{textDecoration:'none'}}>
+          <div style={{display:'inline-flex', alignItems:'center', backgroundColor:'#f8f9fa', padding:'10px 20px', borderRadius:25, boxShadow:'0 2px 10px rgba(0,0,0,0.1)'}}>
+            <span style={{fontSize:'1.5rem', color:'#1976D2', marginRight:5}}>Trusted</span>
+            <span style={{fontSize:'1.2rem', fontWeight:'bold', color:'#333'}}> </span>
+            <span style={{fontSize:'1rem', color:'#6b7280', marginLeft:5}}>with ⭐ 5.0 reviews</span>
+          </div>
+        </a>
+      </div>sss
       <div className='grid' style={{gridTemplateColumns:'repeat(2,1fr)', marginBottom:40}}>
         {reviews.map((r,idx)=>(
           <div className='card' key={idx} style={{position:'relative'}}>
