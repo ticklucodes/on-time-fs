@@ -52,7 +52,7 @@ export default function Reviews(){
             <span style={{fontSize:'1rem', color:'#6b7280', marginLeft:5}}>with ⭐ 5.0 reviews</span>
           </div>
         </a>
-      </div>sss
+      </div>ssss
       <div className='grid' style={{gridTemplateColumns:'repeat(2,1fr)', marginBottom:40}}>
         {reviews.map((r,idx)=>(
           <div className='card' key={idx} style={{position:'relative'}}>

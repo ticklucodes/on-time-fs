@@ -1,6 +1,7 @@
 {
   "name": "on-time-fs",
   "version": "1.0.0",
+  "homepage": "https://ticklucodes.github.io/on-time-fs-react",
   "private": true,
   "dependencies": {
     "react": "^18.2.0",
@@ -11,7 +12,11 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "deploy": "npm run build && gh-pages -d build"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.1.1"
   },
   "browserslist": {
     "production": [
