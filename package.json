@@ -1,7 +1,7 @@
 {
   "name": "on-time-fs",
   "version": "1.0.0",
-  "homepage": "https://ticklucodes.github.io/on-time-fs-react",
+  "homepage": "https://ticklucodes.github.io/on-time-fs",
   "private": true,
   "dependencies": {
     "react": "^18.2.0",
