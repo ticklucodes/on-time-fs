@@ -1,0 +1,133 @@
+/* Hamburger button styles */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.bar {
+  width: 25px;
+  height: 3px;
+  background-color: #374151;
+  margin: 3px 0;
+  transition: 0.3s;
+}
+
+/* Navigation styles */
+.nav {
+  display: none;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #374151;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav a:hover {
+  color: #0b84e6;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 250px;
+    height: 100vh;
+    background-color: rgba(255, 255, 255, 0.95);
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 20px;
+    z-index: 1000;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .nav.nav-open {
+    display: flex;
+  }
+
+  .nav.nav-open a {
+    font-size: 16px;
+  }
+}
+
+/* Full-screen overlay styles */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(255, 255, 255, 0.95);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.overlay-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.overlay-header {
+  margin-bottom: 20px;
+}
+
+.overlay-hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.overlay-hero .title {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.overlay-hero .subtitle {
+  font-size: 1rem;
+  color: #6b7280;
+}
+
+.overlay-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.overlay-nav a {
+  text-decoration: none;
+  color: #374151;
+  font-weight: 400;
+  font-size: 0.9rem;
+  line-height: 1.1;
+  transition: color 0.3s;
+}
+
+.overlay-nav a:hover {
+  color: #0b84e6;
+}

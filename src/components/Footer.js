@@ -35,23 +35,17 @@ export default function Footer(){
           </ul>
         </div>
         <div style={{flex:1}}>
-          <h2 className='section-title'>CONTACT US</h2>
-          <p style={{textAlign:'center',color:'#6b7280',maxWidth:800,margin:'0 auto 24px'}}>Get in touch with us for career opportunities and HR consulting services in Bengaluru.</p>
-          <div className='about-row' style={{display:'flex',alignItems:'center',gap:40,flexWrap:'wrap'}}>
-            <iframe src=
-            "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.2226990120425!2d77.71040341024093!3d13.021485613730418!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae11eba74700f3%3A0xb4562b4cd01b3f58!2sOn%20Time%20FS!5e0!3m2!1sen!2sin!4v1765530024932!5m2!1sen!2sin" width="100%" height="200" style={{border:0, borderRadius:8}} allowFullScreen="" loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
-            <div style={{flex:1,minWidth:300}}>
-              <h3>📍 ADDRESS</h3>
-              <p style={{color:'#6b7280'}}>6, 1st Cross Rd, Banashankari Layout, Bengaluru, Karnataka 560049</p>
-              <h3>📧 EMAIL</h3>
-              <p style={{color:'#6b7280'}}><a href='mailto:hr@ontimefs.in' style={{color:'#6b7280', textDecoration:'none'}}>hr@ontimefs.in</a></p>
-              <h3>🕒 BUSINESS HOURS</h3>
-              <p style={{color:'#6b7280'}}>Open: 9 AM — Closes: 6 PM</p>
-            </div>
-          </div>
+          <h4>Subscribe to our Newsletter</h4>
+          <form style={{display:'flex', flexDirection:'column', gap:10}}>
+            <input type="email" placeholder="Enter your email" style={{padding:10, border:'1px solid #ddd', borderRadius:5}} required />
+            <button type="submit" style={{padding:'10px 20px', backgroundColor:'#007bff', color:'#fff', border:'none', borderRadius:5, cursor:'pointer'}}>Subscribe</button>
+          </form>
         </div>
+
       </div>
-      <div style={{textAlign:'center',marginTop:24,color:'#9ca3af'}}>© {new Date().getFullYear()} On Time FS. All rights reserved.</div>
+      <div style={{textAlign:'center',marginTop:24,color:'#9ca3af'}}>
+        © {new Date().getFullYear()} On Time FS. All rights reserved.
+      </div>
     </footer>
   );
 }

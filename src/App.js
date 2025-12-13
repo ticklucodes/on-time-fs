@@ -3,6 +3,7 @@ import Hero from './components/Hero';
 import Services from './components/Services';
 import Reviews from './components/Reviews';
 import About from './components/About';
+import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 export default function App(){
@@ -12,6 +13,7 @@ export default function App(){
       <Services />
       <Reviews />
       <About />
+      <Contact />
       <Footer />
     </div>
   );

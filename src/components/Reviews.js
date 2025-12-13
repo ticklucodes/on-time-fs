@@ -5,21 +5,18 @@ import React, { useState } from 'react';
 
 
 const initialReviews = [
-  { name: "Mohan Medappa Avaremadanda", 
-    text: "On Time FS is really an amazing platform/ Organization Where they Ensure the candidates with skills and talent end up in Good work environment with amazing support in Hiring and placement I sincerely thank Geetha for helping me out in Hiring and Joining process",  
-    rating: 5 },
+  { name: "Mohan Medappa Avaremadanda",
+    text: "On Time FS is really an amazing platform/ Organization Where they Ensure the candidates with skills and talent end up in Good work environment with amazing support in Hiring and placement I sincerely thank Geetha for helping me out in Hiring and Joining process" },
 
 
-  { name: "Praphul UK", 
+  { name: "Praphul UK",
 
-    text: "On Time FS truly stands out as an exceptional organization that helps candidates with the right skills and talent to secure great opportunities, offering remarkable support throughout the hiring and placement process."
-    
-    , rating: 5 },
+    text: "On Time FS truly stands out as an exceptional organization that helps candidates with the right skills and talent to secure great opportunities, offering remarkable support throughout the hiring and placement process." },
 
 
-  { name: "Yathish Kumar CS", text: "It was a very good experience and everything went smooth … I am very happy with the coordination and support… thank youIt was a very good experience and everything went smooth … I am very happy with the coordination and support… thank you", rating: 5 },
+  { name: "Yathish Kumar CS", text: "It was a very good experience and everything went smooth … I am very happy with the coordination and support… thank youIt was a very good experience and everything went smooth … I am very happy with the coordination and support… thank you" },
 
-  { name: "Vivekappu Appu", text: "Good, thanks for the opportunities..", rating: 5 }
+  { name: "Vivekappu Appu", text: "Good, thanks for the opportunities.." }
 
 
 
@@ -29,17 +26,28 @@ const initialReviews = [
 
 export default function Reviews(){
   const [reviews, setReviews] = useState(initialReviews);
-  const [newReview, setNewReview] = useState({ name: '', text: '', rating: 5 });
+  const [newReview, setNewReview] = useState({ name: '', text: '' });
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const nextReview = () => {
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % reviews.length);
+  };
+
+  const prevReview = () => {
+    setCurrentIndex((prevIndex) => (prevIndex - 1 + reviews.length) % reviews.length);
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (newReview.name.trim() && newReview.text.trim()) {
-      setReviews([...reviews, newReview]);
-      setNewReview({ name: '', text: '', rating: 5 });
-    }
+    const reviewToAdd = {
+      name: 'Anonymous',
+      text: 'Thank you!'
+    };
+    setReviews([...reviews, reviewToAdd]);
+    setNewReview({ name: '', text: '' });
   };
 
-  const averageRating = reviews.length > 0 ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1) : 0;
+
 
   return (
     <section id='reviews' className='container reviews' style={{paddingTop:40}}>
@@ -52,17 +60,22 @@ export default function Reviews(){
             <span style={{fontSize:'1rem', color:'#6b7280', marginLeft:5}}>with ⭐ 5.0 reviews</span>
           </div>
         </a>
-      </div>ssss
-      <div className='grid' style={{gridTemplateColumns:'repeat(2,1fr)', marginBottom:40}}>
-        {reviews.map((r,idx)=>(
-          <div className='card' key={idx} style={{position:'relative'}}>
-            <div style={{fontSize:'2rem', color:'#007bff', marginBottom:10}}>❝</div>
-            <p>"{r.text}"</p>
-            <div style={{marginTop:10, fontSize:'0.9rem', color:'#6b7280'}}>
-              - {r.name} ({'⭐'.repeat(r.rating)})
-            </div>
+      </div>
+      <div style={{position:'relative', maxWidth:500, margin:'0 auto', marginBottom:40}}>
+        <div className='card' style={{position:'relative', padding: '20px'}}>
+          <div style={{fontSize:'2rem', color:'#007bff', marginBottom:10}}>❝</div>
+          <p>"{reviews[currentIndex].text}"</p>
+          <div style={{marginTop:10, fontSize:'0.9rem', color:'#6b7280'}}>
+            - {reviews[currentIndex].name}
           </div>
-        ))}
+        </div>
+        <button onClick={prevReview} style={{position:'absolute', top:'50%', left:-50, transform:'translateY(-50%)', backgroundColor:'#007bff', color:'#fff', border:'none', borderRadius:'50%', width:40, height:40, cursor:'pointer'}}>‹</button>
+        <button onClick={nextReview} style={{position:'absolute', top:'50%', right:-50, transform:'translateY(-50%)', backgroundColor:'#007bff', color:'#fff', border:'none', borderRadius:'50%', width:40, height:40, cursor:'pointer'}}>›</button>
+        <div style={{textAlign:'center', marginTop:20}}>
+          {reviews.map((_, idx) => (
+            <span key={idx} style={{display:'inline-block', width:10, height:10, borderRadius:'50%', backgroundColor:idx === currentIndex ? '#007bff' : '#ddd', margin:'0 5px', cursor:'pointer'}} onClick={() => setCurrentIndex(idx)}></span>
+          ))}
+        </div>
       </div>
       <div style={{maxWidth:600, margin:'0 auto'}}>
         <div style={{textAlign:'center', marginBottom:20}}>
@@ -71,34 +84,9 @@ export default function Reviews(){
             <span style={{fontSize:'1.2rem', fontWeight:'bold', color:'#333'}}>Add Your Review</span>
           </div>
         </div>
-        <form onSubmit={handleSubmit} style={{display:'flex', flexDirection:'column', gap:15}}>
-          <input
-            type="text"
-            placeholder="Your Name"
-            value={newReview.name}
-            onChange={(e) => setNewReview({...newReview, name: e.target.value})}
-            style={{padding:10, border:'1px solid #ddd', borderRadius:5, fontSize:'1rem'}}
-            required
-          />
-          <textarea
-            placeholder="Your Review"
-            value={newReview.text}
-            onChange={(e) => setNewReview({...newReview, text: e.target.value})}
-            style={{padding:10, border:'1px solid #ddd', borderRadius:5, fontSize:'1rem', minHeight:80}}
-            required
-          />
-          <div style={{display:'flex', alignItems:'center', gap:10}}>
-            <label>Rating:</label>
-            <select
-              value={newReview.rating}
-              onChange={(e) => setNewReview({...newReview, rating: parseInt(e.target.value)})}
-              style={{padding:5, border:'1px solid #ddd', borderRadius:5}}
-            >
-              {[1,2,3,4,5].map(n => <option key={n} value={n}>{n} ⭐</option>)}
-            </select>
-          </div>
-          <button type="submit" style={{padding:12, backgroundColor:'#007bff', color:'#fff', border:'none', borderRadius:5, cursor:'pointer', fontSize:'1rem'}}>Submit Review</button>
-        </form>
+        <div style={{textAlign:'center'}}>
+          <a href="#contact" style={{padding:12, backgroundColor:'#007bff', color:'#fff', textDecoration:'none', borderRadius:5, display:'inline-block', fontSize:'1rem'}}>Submit Review</a>
+        </div>
       </div>
     </section>
   );

@@ -1,0 +1,27 @@
+.hero-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.hero-image {
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .hero-content {
+    flex-direction: column;
+    align-items: center;
+  }
+  .cta-group {
+    margin-bottom: 20px;
+  }
+  .hero-image {
+    margin-top: 80px;
+    margin-bottom: 60px;
+    text-align: center;
+  }
+}
