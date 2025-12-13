@@ -4,8 +4,12 @@ import './Nav.css';
 
 export default function Hero(){
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
+  };
+  const toggleEnquiry = () => {
+    setIsEnquiryOpen(!isEnquiryOpen);
   };
 
   return (
@@ -34,7 +38,7 @@ export default function Hero(){
               <h1 className='title'>Empowering Careers. Connecting Talent. Building Futures.</h1>
               <p className='subtitle'>Leading HR consulting firm in Bengaluru — talent acquisition, job placement and corporate HR solutions.</p>
               <div className='cta-group'>
-                <button className='btn' style={{fontSize:'0.9rem', padding:'8px 16px'}} onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })}>Find a Job</button>
+                <button className='btn' style={{fontSize:'0.9rem', padding:'8px 16px'}} onClick={toggleEnquiry}>Find a Job</button>
                 <button className='btn' style={{fontSize:'0.9rem', padding:'8px 16px'}} onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })}>Contact Us</button>
               </div>
             </div>
@@ -56,6 +60,34 @@ export default function Hero(){
               <a href='#contact' onClick={() => setIsMenuOpen(false)}>Find a Job</a>
               <a href='#blog' onClick={() => setIsMenuOpen(false)}>Blog</a>
             </nav>
+          </div>
+        </div>
+      )}
+      {isEnquiryOpen && (
+        <div className='enquiry-modal' style={{position:'fixed', top:0, left:0, width:'100%', height:'100%', backgroundColor:'rgba(0,0,0,0.5)', display:'flex', justifyContent:'center', alignItems:'center', zIndex:1001}}>
+          <div className='enquiry-content' style={{backgroundColor:'#fff', padding:'20px', borderRadius:'8px', maxWidth:'500px', width:'90%', textAlign:'center'}}>
+            <h2>Enquiry Form</h2>
+            <form onSubmit={(e) => { e.preventDefault(); window.location.href = 'mailto:hr@ontimefs.in?subject=Job Enquiry&body=' + encodeURIComponent('Job Type: ' + e.target.jobType.value + '\nName: ' + e.target.name.value + '\nEmail: ' + e.target.email.value + '\nInquiry: ' + e.target.inquiry.value); setIsEnquiryOpen(false); }}>
+              <div style={{marginBottom:'10px'}}>
+                <select name='jobType' required style={{width:'100%', padding:'8px', border:'1px solid #ccc', borderRadius:'4px'}}>
+                  <option value=''>Select Job Type</option>
+                  <option value='Full-time'>Full-time</option>
+                  <option value='Part-time'>Part-time</option>
+                  <option value='Contract'>Contract</option>
+                </select>
+              </div>
+              <div style={{marginBottom:'10px'}}>
+                <input type='text' name='name' placeholder='Name' required style={{width:'100%', padding:'8px', border:'1px solid #ccc', borderRadius:'4px'}}/>
+              </div>
+              <div style={{marginBottom:'10px'}}>
+                <input type='email' name='email' placeholder='Email' required style={{width:'100%', padding:'8px', border:'1px solid #ccc', borderRadius:'4px'}}/>
+              </div>
+              <div style={{marginBottom:'10px'}}>
+                <textarea name='inquiry' placeholder='Inquiry' required style={{width:'100%', padding:'8px', border:'1px solid #ccc', borderRadius:'4px', height:'80px'}}></textarea>
+              </div>
+              <button type='submit' style={{padding:'6px 12px', backgroundColor:'#0b84e6', color:'#fff', border:'none', borderRadius:'4px', cursor:'pointer', width:'50%'}}>Submit Enquiry</button>
+            </form>
+            <button onClick={toggleEnquiry} style={{marginTop:'10px', padding:'6px 12px', backgroundColor:'#ccc', color:'#000', border:'none', borderRadius:'4px', cursor:'pointer'}}>Close</button>
           </div>
         </div>
       )}
