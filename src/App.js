@@ -1,20 +1,25 @@
 import React from 'react';
+import './App.css';
 import Hero from './components/Hero';
-import Services from './components/Services';
-import Reviews from './components/Reviews';
 import About from './components/About';
+import Services from './components/Services';
+import Jobs from './components/Jobs';
+import Reviews from './components/Reviews';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
-export default function App(){
+function App() {
   return (
-    <div className='app'>
+    <div className="App">
       <Hero />
-      <Services />
-      <Reviews />
       <About />
+      <Services />
+      <Jobs />
+      <Reviews />
       <Contact />
       <Footer />
     </div>
   );
 }
+
+export default App;

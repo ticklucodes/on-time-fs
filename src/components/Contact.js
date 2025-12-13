@@ -24,21 +24,25 @@ export default function Contact(){
       <h2 className='section-title'>CONTACT US</h2>
       <p style={{textAlign:'center',color:'#6b7280',maxWidth:800,margin:'0 auto 24px'}}>Get in touch with us for career opportunities and HR consulting services in Bengaluru.</p>
       <div style={{marginBottom:40}}>
-        <h3>Enquiry Form</h3>
-        <form onSubmit={handleSubmit} style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:15}}>
-          <select name="jobType" value={formData.jobType} onChange={handleChange} required style={{padding:10, border:'1px solid #ddd', borderRadius:5}}>
-            <option value="">Select Job Type</option>
-            <option value="Full-time">Full-time</option>
-            <option value="Part-time">Part-time</option>
-            <option value="Contract">Contract</option>
-            <option value="Internship">Internship</option>
-          </select>
-          <input type="text" name="name" placeholder="Name" value={formData.name} onChange={handleChange} required style={{padding:10, border:'1px solid #ddd', borderRadius:5}} />
-          <input type="email" name="email" placeholder="Email" value={formData.email} onChange={handleChange} required style={{padding:10, border:'1px solid #ddd', borderRadius:5}} />
-          <div></div>
-          <textarea name="inquiry" placeholder="Inquiry" value={formData.inquiry} onChange={handleChange} required style={{padding:10, border:'1px solid #ddd', borderRadius:5, minHeight:100, gridColumn:'1 / -1'}}></textarea>
-          <button type="submit" style={{padding:12, backgroundColor:'#007bff', color:'#fff', border:'none', borderRadius:5, cursor:'pointer', fontSize:'1rem', gridColumn:'1 / -1'}}>Submit Enquiry</button>
-        </form>
+        <h3 style={{textAlign:'center'}}>Enquiry Form</h3>
+        <div style={{maxWidth: '50%', margin: '0 auto'}}>
+          <form onSubmit={handleSubmit} style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:15, justifyItems:'center'}}>
+            <input type="text" name="name" placeholder="Name" value={formData.name} onChange={handleChange} required style={{padding:10, border:'1px solid #ddd', borderRadius:5, textAlign:'center', width:'100%'}} />
+            <input type="email" name="email" placeholder="Email" value={formData.email} onChange={handleChange} required style={{padding:10, border:'1px solid #ddd', borderRadius:5, textAlign:'center', width:'100%'}} />
+            <select name="jobType" value={formData.jobType} onChange={handleChange} required style={{padding:10, border:'1px solid #ddd', borderRadius:5, textAlign:'center', width:'100%'}}>
+              <option value="">Select Job Type</option>
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Contract">Contract</option>
+              <option value="Internship">Internship</option>
+            </select>
+            <div></div>
+            <textarea name="inquiry" placeholder="Inquiry" value={formData.inquiry} onChange={handleChange} required style={{padding:10, border:'1px solid #ddd', borderRadius:5, minHeight:100, gridColumn:'1 / -1', justifySelf:'center', width:'100%'}}></textarea>
+            <div style={{gridColumn:'1 / -1', textAlign:'center'}}>
+              <button type="submit" style={{padding:12, backgroundColor:'#007bff', color:'#fff', border:'none', borderRadius:5, cursor:'pointer', fontSize:'1rem', display:'inline-block'}}>Submit Enquiry</button>
+            </div>
+          </form>
+        </div>
       </div>
       <div className='about-row' style={{display:'flex',alignItems:'center',gap:40,flexWrap:'wrap'}}>
         <iframe src=
