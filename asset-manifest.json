@@ -1,14 +1,14 @@
 {
   "files": {
-    "main.css": "/on-time-fs/static/css/main.5f5d7f3b.css",
-    "main.js": "/on-time-fs/static/js/main.4aa1bfd8.js",
+    "main.css": "/on-time-fs/static/css/main.7492502e.css",
+    "main.js": "/on-time-fs/static/js/main.d8a1fc8f.js",
     "static/media/logo.png": "/on-time-fs/static/media/logo.f865eba031dbf88dd70b.png",
     "index.html": "/on-time-fs/index.html",
-    "main.5f5d7f3b.css.map": "/on-time-fs/static/css/main.5f5d7f3b.css.map",
-    "main.4aa1bfd8.js.map": "/on-time-fs/static/js/main.4aa1bfd8.js.map"
+    "main.7492502e.css.map": "/on-time-fs/static/css/main.7492502e.css.map",
+    "main.d8a1fc8f.js.map": "/on-time-fs/static/js/main.d8a1fc8f.js.map"
   },
   "entrypoints": [
-    "static/css/main.5f5d7f3b.css",
-    "static/js/main.4aa1bfd8.js"
+    "static/css/main.7492502e.css",
+    "static/js/main.d8a1fc8f.js"
   ]
 }
